@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<title>Claude + 10 GitHub Repos — Day 2 Toolkit | GrowthX Tech</title>
+<title>Claude + 10 GitHub Repos Toolkit | GrowthX Tech</title>
 <link rel="stylesheet" href="fonts-local.css">
 <style>
 @page{size:A4;margin:0}
@@ -46,7 +46,7 @@ th{font-size:8pt;text-transform:uppercase;letter-spacing:1px;color:#9a918a}
 <section class="page cover">
   <div class="glow"></div>
   <img src="img/logo_wide.png" style="position:absolute;left:15mm;top:15mm;height:17mm;border-radius:3mm">
-  <div style="position:absolute;right:15mm;top:17mm" class="anton"><span style="background:#FFD978;color:#141414;font-size:20pt;padding:2mm 5mm;border-radius:3mm;display:inline-block;transform:rotate(4deg)">DAY 2</span></div>
+  <div style="position:absolute;right:15mm;top:17mm" class="anton"><span style="background:#FFD978;color:#141414;font-size:20pt;padding:2mm 5mm;border-radius:3mm;display:inline-block;transform:rotate(4deg)">FREE GUIDE</span></div>
   <div style="position:absolute;left:15mm;top:52mm;width:120mm">
     <div class="cav" style="font-size:24pt;color:#bdb3aa">Free toolkit · Claude series</div>
     <div class="anton" style="font-size:66pt;color:#FF6B1A;margin-top:2mm">CLAUDE</div>
@@ -57,15 +57,15 @@ th{font-size:8pt;text-transform:uppercase;letter-spacing:1px;color:#9a918a}
   <img src="img/char_peace.png" style="position:absolute;right:-6mm;bottom:0;height:150mm">
   <div style="position:absolute;left:15mm;bottom:16mm;width:105mm">
     <div style="display:flex;flex-wrap:wrap;gap:2.5mm" id="coverIcons"></div>
-    <p style="color:#9a918a;font-size:9pt;margin-top:6mm">Aapne "DAY2" comment kiya tha, ye raha aapka guide 🎁</p>
+    <p style="color:#9a918a;font-size:9pt;margin-top:6mm">Ye raha aapka free guide 🎁</p>
   </div>
 </section>
 
 <!-- ============ INDEX ============ -->
 <section class="page">
   <div class="kicker">Ek nazar mein</div>
-  <h2 class="sec">Aaj ke <span class="or">10 repos</span></h2>
-  <p style="margin:3mm 0 5mm;max-width:160mm">Day 1 se Claude <b>50%</b> charge hua tha. Ye 10 repos lagao aur <b>100%</b> power unlock karo. Neeche quick list hai, aage har repo ka detail page hai.</p>
+  <h2 class="sec">Claude ke <span class="or">10 power repos</span></h2>
+  <p style="margin:3mm 0 5mm;max-width:160mm">Claude already powerful hai. Ye 10 repos lagao aur <b>100%</b> power unlock karo. Neeche quick list hai, aage har repo ka detail page hai.</p>
   <table id="idx"><tr><th>#</th><th></th><th>Repo</th><th>Kya karta hai</th><th>GitHub</th></tr></table>
 
   <div class="grid2" style="margin-top:7mm">
@@ -84,7 +84,7 @@ th{font-size:8pt;text-transform:uppercase;letter-spacing:1px;color:#9a918a}
         <li>Install ke baad Claude Code restart karo</li>
       </ul></div>
   </div>
-  <div class="foot"><img src="img/logo_wide.png"><span>Claude + 10 Repos · Day 2</span><span>2</span></div>
+  <div class="foot"><img src="img/logo_wide.png"><span>Claude + 10 GitHub Repos</span><span>2</span></div>
 </section>
 
 <!-- repo pages injected here -->
@@ -109,12 +109,12 @@ th{font-size:8pt;text-transform:uppercase;letter-spacing:1px;color:#9a918a}
   <div style="margin-top:10mm;background:#0E0E0E;border-radius:6mm;padding:9mm 9mm;color:#fff;position:relative;overflow:hidden">
     <div style="position:absolute;right:-20mm;top:-20mm;width:80mm;height:80mm;border-radius:50%;background:radial-gradient(circle,#FF7A26 0%,rgba(255,107,26,0) 70%);opacity:.7"></div>
     <img src="img/char_point.png" style="position:absolute;right:4mm;bottom:0;height:56mm">
-    <div class="cav" style="font-size:22pt;color:#FFD978">Day 3 miss mat karna…</div>
+    <div class="cav" style="font-size:22pt;color:#FFD978">Aise aur tools chahiye?</div>
     <div class="anton" style="font-size:36pt;margin-top:2mm">FOLLOW <span class="or">GROWTHX TECH</span></div>
     <p style="color:#d6ccc3;margin-top:3mm;max-width:115mm">Har din naye AI tools, Claude tricks aur GitHub repos, simple Hinglish mein. Guide useful laga? Dosto ke saath share karo 🙌</p>
     <img src="img/logo_wide.png" style="height:13mm;border-radius:2.5mm;margin-top:5mm">
   </div>
-  <div class="foot"><img src="img/logo_wide.png"><span>Claude + 10 Repos · Day 2</span><span id="lastnum"></span></div>
+  <div class="foot"><img src="img/logo_wide.png"><span>Claude + 10 GitHub Repos</span><span id="lastnum"></span></div>
 </section>
 
 <script>
@@ -190,7 +190,7 @@ for(let i=0;i<R.length;i+=2){
       <div class="lbl">Install</div><div class="code">${r.code}</div>
       <div class="lbl">${r.prompt.startsWith('Tip')?'Pro tip':'Try this prompt'}</div><div class="prompt">${r.prompt}</div>
     </div>`;}
-  html+=`<div class="foot"><img src="img/logo_wide.png"><span>Claude + 10 Repos · Day 2</span><span>${pg++}</span></div></section>`;
+  html+=`<div class="foot"><img src="img/logo_wide.png"><span>Claude + 10 GitHub Repos</span><span>${pg++}</span></div></section>`;
 }
 document.getElementById('repoPages').outerHTML=html;
 document.getElementById('lastnum').textContent=pg;
