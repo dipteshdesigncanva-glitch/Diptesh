@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Unrest Intro Vertical</title>
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Instrument Serif";src:url(assets/fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Instrument Serif";src:url(assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:"DM Sans";src:url(assets/fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"DM Sans";src:url(assets/fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:block}
+@font-face{font-family:"DM Sans";src:url(assets/fonts/dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:"Anton";src:url(assets/fonts/anton-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:block}
+:root{
+  --bg:#060606; --ink:#F5F0E8; --mute:rgba(245,240,232,.62);
+  --orange:linear-gradient(95deg,#FF4A1C 0%,#FF8A00 55%,#FFC300 100%);
+  --blue:linear-gradient(95deg,#4C6FFF 0%,#79B8FF 100%);
+  --purple:linear-gradient(95deg,#7A3CFF 0%,#D07BFF 100%);
+  --pink:linear-gradient(95deg,#FF2E6E 0%,#FF8FB1 100%);
+  --serif:"Instrument Serif",serif; --sans:"DM Sans",sans-serif; --display:"Anton",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:var(--sans);color:var(--ink)}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.35) 0%,rgba(0,0,0,.82) 100%)}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.it{font-style:italic}
+.disp{font-family:var(--display);text-transform:uppercase;letter-spacing:.01em}
+.grad-o{background:var(--orange);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-b{background:var(--blue);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-p{background:var(--purple);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-k{background:var(--pink);-webkit-background-clip:text;background-clip:text;color:transparent}
+.line{display:block;overflow:hidden;padding:.06em .04em .12em;margin:-.06em -.04em -.12em}
+.w{display:inline-block;will-change:transform}
+.eyebrow{font-family:var(--sans);font-weight:500;font-size:28px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:16px}
+.eyebrow b{display:inline-block;width:46px;height:2px;background:var(--ink);opacity:.7}
+.ctr{text-align:center}
+.ctr .eyebrow{justify-content:center}
+.glass{background:linear-gradient(160deg,#24212a,#141218);border:1px solid rgba(255,255,255,.15);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.phone{position:absolute;width:470px;height:1018px;border-radius:72px;background:#111;padding:14px;
+  box-shadow:0 0 0 2px #2a2a2a inset,0 0 0 1px #3a3a3a,0 60px 120px rgba(0,0,0,.7),0 0 160px rgba(255,138,0,.12)}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:59px;overflow:hidden;background:#000}
+.phone .screen video,.phone .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.phone .notch{position:absolute;top:26px;left:50%;width:130px;height:38px;margin-left:-65px;border-radius:20px;background:#000;z-index:5}
+.phone .glare{position:absolute;inset:0;border-radius:59px;background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 38%);z-index:6;pointer-events:none}
+.pill{display:inline-flex;align-items:center;padding:18px 34px;border-radius:999px;font-size:34px;font-weight:500;border:1.5px solid rgba(255,255,255,.22);color:var(--mute);background:rgba(255,255,255,.04)}
+.chip{position:absolute;padding:16px 30px;border-radius:999px;font-size:32px;font-weight:500;white-space:nowrap;color:#fff}
+.bubble{position:absolute;padding:18px 30px;border-radius:28px 28px 28px 6px;font-size:32px;font-weight:500;background:#fff;color:#111;box-shadow:0 20px 50px rgba(0,0,0,.5);white-space:nowrap}
+.tile{position:absolute;width:445px;height:130px;padding:22px 28px;display:flex;flex-direction:column;justify-content:center}
+.tile .t{font-size:34px;font-weight:700}
+.tile .s{font-size:23px;color:var(--mute);margin-top:4px}
+.tile .ic{position:absolute;right:24px;top:24px;width:38px;height:38px;border-radius:12px}
+#grain{position:absolute;inset:-50%;width:200%;height:200%;pointer-events:none;opacity:.07;mix-blend-mode:overlay;z-index:50;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#vignette{position:absolute;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:48;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:0}
+#mini-logo{position:absolute;left:50%;top:64px;width:170px;margin-left:-85px;z-index:40;opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="65" data-width="1080" data-height="1920">
+
+  <div id="bgglow" style="position:absolute;inset:0">
+    <div class="blob" id="blobA" style="width:900px;height:900px;left:-300px;top:-200px;background:#FF5A1F"></div>
+    <div class="blob" id="blobB" style="width:900px;height:900px;right:-300px;bottom:-200px;background:#4C6FFF"></div>
+    <div class="blob" id="blobC" style="width:700px;height:700px;left:200px;top:700px;background:#7A3CFF"></div>
+  </div>
+
+  <!-- S0 COLD OPEN -->
+  <div class="scene" id="s0">
+    <video id="v-e1a" class="clip full" src="assets/vmedia/event1v.mp4" data-start="0" data-duration="0.62" data-media-start="2.2" data-track-index="1" muted playsinline></video>
+    <video id="v-e3a" class="clip full" src="assets/vmedia/event3v.mp4" data-start="0.62" data-duration="0.6" data-media-start="1.5" data-track-index="1" muted playsinline></video>
+    <video id="v-e4a" class="clip full" src="assets/vmedia/event4v.mp4" data-start="1.22" data-duration="0.66" data-media-start="1.2" data-track-index="1" muted playsinline></video>
+    <div class="shade"></div>
+    <div id="co1" class="serif it" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:210px;opacity:0">Fests.</div>
+    <div id="co2" class="serif it" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:210px;opacity:0">Friends.</div>
+    <div id="co3" class="serif it ctr" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:210px;line-height:.95;opacity:0">Late<br>nights.</div>
+  </div>
+
+  <!-- S1 LOGO + TAGLINE -->
+  <div class="scene" id="s1">
+    <div id="s1card" style="position:absolute;left:70px;top:300px;width:940px;height:1340px;border-radius:44px;overflow:hidden;opacity:0">
+      <video id="v-e2a" class="clip full" src="assets/vmedia/event2v.mp4" data-start="3.3" data-duration="4.05" data-media-start="1" data-track-index="1" muted playsinline></video>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.82))"></div>
+    </div>
+    <div id="intro-word" style="position:absolute;left:0;right:0;top:720px;text-align:center;font-size:34px;font-weight:500;letter-spacing:.5em;text-transform:uppercase;color:var(--mute);opacity:0">Introducing</div>
+    <div id="logo-wrap" style="position:absolute;left:50%;top:50%;width:900px;height:300px;margin:-150px 0 0 -450px">
+      <img id="logo" src="assets/media/Unrest_WordmarkLogo_transparent.png" style="width:100%;height:100%;object-fit:contain;opacity:0" alt="Unrest" />
+      <div id="sweep" style="position:absolute;inset:0;opacity:0;background:linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 65%);mix-blend-mode:overlay;-webkit-mask:url(assets/media/Unrest_WordmarkLogo_transparent.png) center/contain no-repeat;mask:url(assets/media/Unrest_WordmarkLogo_transparent.png) center/contain no-repeat"></div>
+    </div>
+    <div id="tag" style="position:absolute;left:90px;right:90px;top:1060px;text-align:center">
+      <div class="line" style="font-size:62px;font-weight:500;letter-spacing:-.02em;line-height:1.15"><span class="w">The</span> <span class="w">social</span> <span class="w">network</span></div>
+      <div class="line" style="font-size:62px;font-weight:500;letter-spacing:-.02em;line-height:1.15"><span class="w">built</span> <span class="w">exclusively</span> <span class="w">for</span></div>
+      <div class="line serif it" style="font-size:150px;line-height:1.02;margin-top:14px"><span class="w grad-o" id="tag-cs">college<br>students.</span></div>
+    </div>
+  </div>
+
+  <img id="mini-logo" src="assets/media/Unrest_WordmarkLogo_transparent.png" alt="" />
+
+  <!-- S3 FEEDS -->
+  <div class="scene" id="s3">
+    <div class="ctr" style="position:absolute;left:60px;right:60px;top:200px">
+      <div class="eyebrow" id="s3-eb"><b></b>01 &nbsp;Feeds<b></b></div>
+      <div id="s3-h1" style="margin-top:26px">
+        <div class="line serif" style="font-size:150px;line-height:1"><span class="w">Switch</span> <span class="w it grad-o">feeds.</span></div>
+      </div>
+      <div id="s3-pills" style="margin-top:40px;display:flex;gap:16px;justify-content:center">
+        <div class="pill" id="p-uni">University</div>
+        <div class="pill" id="p-col">College</div>
+        <div class="pill" id="p-cou">Course</div>
+      </div>
+    </div>
+    <div id="s3b" style="position:absolute;left:80px;right:80px;top:190px">
+      <div class="line serif" style="font-size:136px;line-height:1"><span class="w">Stay</span> <span class="w it grad-b">connected.</span></div>
+      <div class="line" style="font-size:40px;color:var(--mute);margin-top:12px"><span class="w">to</span> <span class="w">what's</span> <span class="w">happening</span> <span class="w">around</span> <span class="w">you</span></div>
+    </div>
+    <div style="position:absolute;left:305px;top:840px;perspective:2000px">
+      <div class="phone" id="ph3" style="position:relative">
+        <div class="screen">
+          <video id="v-feed" class="clip" src="assets/media/FeedSwitch.mp4" data-start="7.35" data-duration="3.38" data-media-start="0" data-track-index="2" muted playsinline></video>
+          <video id="v-central-home" class="clip" src="assets/media/Central_Raw.mp4" data-start="10.73" data-duration="6.9" data-media-start="10.55" data-track-index="2" muted playsinline></video>
+        </div>
+        <div class="notch"></div><div class="glare"></div>
+      </div>
+    </div>
+    <div id="cw1" class="glass" style="position:absolute;left:60px;top:500px;width:600px;padding:24px 30px;display:flex;align-items:center;gap:22px">
+      <div style="width:70px;height:70px;border-radius:20px;background:var(--orange);display:flex;align-items:center;justify-content:center;flex:none">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div>
+      <div><div style="font-size:38px;font-weight:700">Campus-wide</div><div style="font-size:26px;color:var(--mute);margin-top:4px"><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:#2EE37A;margin-right:8px"></span>35 on campus now</div></div>
+    </div>
+    <div id="cw2" class="glass" style="position:absolute;left:420px;top:670px;width:600px;padding:24px 30px;display:flex;align-items:center;gap:22px">
+      <div style="width:70px;height:70px;border-radius:20px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex:none">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></div>
+      <div><div style="font-size:38px;font-weight:700">Your own classroom</div><div style="font-size:26px;color:var(--mute);margin-top:4px">Maths Honours &middot; Course feed</div></div>
+    </div>
+    <div class="bubble" id="n1" style="left:520px;top:1010px">Fest registrations open!</div>
+    <div class="bubble" id="n2" style="left:60px;top:1330px;border-radius:28px 28px 6px 28px">Notes drop tomorrow</div>
+  </div>
+
+  <!-- S4 POSTS -->
+  <div class="scene" id="s4">
+    <div class="ctr" style="position:absolute;left:60px;right:60px;top:170px">
+      <div class="eyebrow"><b></b>02 &nbsp;Posts<b></b></div>
+      <div style="margin-top:22px">
+        <div class="line serif" style="font-size:136px;line-height:1"><span class="w">Create</span> <span class="w it grad-o">posts.</span></div>
+        <div class="line" style="font-size:44px;margin-top:22px;color:var(--mute)"><span class="w">Find</span> <span class="w">others</span> <span class="w">going</span> <span class="w">through</span> <span class="w">the</span></div>
+      </div>
+      <div id="exact" class="disp grad-o" style="font-size:250px;line-height:1;margin-top:6px;display:inline-block">Exact</div>
+      <div class="line serif it" style="font-size:104px;line-height:1"><span class="w">same situations.</span></div>
+    </div>
+    <div id="s4card" class="glass" style="position:absolute;left:80px;top:960px;width:920px;height:870px;padding:22px;overflow:hidden">
+      <div style="position:relative;width:100%;height:100%;border-radius:18px;overflow:hidden;background:#000">
+        <video id="v-postb" class="clip" src="assets/media/PostBanners.mp4" data-start="17.55" data-duration="4.27" data-media-start="0" data-track-index="2" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></video>
+      </div>
+    </div>
+    <div class="bubble" id="b1" style="left:60px;top:1500px">same, literally me</div>
+    <div class="bubble" id="b3" style="left:420px;top:1640px;background:#FFB400;border-radius:28px 28px 6px 28px">thought I was the only one</div>
+    <div class="bubble" id="b2" style="left:640px;top:1780px;border-radius:28px 28px 6px 28px">+48 relate</div>
+  </div>
+
+  <!-- S5 CORRIDOR -->
+  <div class="scene" id="s5">
+    <div id="marq" class="disp" style="position:absolute;top:1100px;left:0;white-space:nowrap;font-size:420px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.07)">Corridor &middot; Corridor &middot; Corridor &middot; Corridor &middot;</div>
+    <div id="s5h" class="ctr" style="position:absolute;left:40px;right:40px;top:230px">
+      <div class="eyebrow"><b></b>03 &nbsp;Corridor<b></b></div>
+      <div class="line serif" style="font-size:128px;line-height:1.04;margin-top:24px"><span class="w">Find</span> <span class="w">your</span> <span class="w">kind</span></div>
+      <div class="line serif" style="font-size:128px;line-height:1.04"><span class="w">of</span> <span class="w">people</span></div>
+      <div class="line serif it" style="font-size:128px;line-height:1.04"><span class="w">in the</span> <span class="w grad-o">Corridor.</span></div>
+    </div>
+    <div id="s5vid" style="position:absolute;left:80px;top:900px;width:920px;height:437px;border-radius:32px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.6)">
+      <video id="v-corr" class="clip" src="assets/media/CorridorBanners.mp4" data-start="22.95" data-duration="3.54" data-media-start="0" data-track-index="2" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video>
+    </div>
+    <div id="s5m" style="position:absolute;inset:0">
+      <div style="position:absolute;left:80px;top:240px;width:920px">
+        <div class="line serif" style="font-size:104px;line-height:1.08" id="m1"><span class="w">Match.</span> <span class="w it grad-b">Discover.</span></div>
+        <div class="line serif" style="font-size:104px;line-height:1.08" id="m3"><span class="w">Meet beyond</span></div>
+        <div class="line serif it" style="font-size:104px;line-height:1.08" id="m4"><span class="w grad-o">your usual circle.</span></div>
+      </div>
+      <div id="ring" style="position:absolute;left:540px;top:1230px;width:760px;height:760px;margin:-380px 0 0 -380px;border-radius:50%;border:2px solid rgba(255,255,255,.35)"></div>
+      <div id="ring2" style="position:absolute;left:540px;top:1230px;width:760px;height:760px;margin:-380px 0 0 -380px;border-radius:50%;border:2px dashed rgba(255,138,0,.5)"></div>
+      <div id="link" style="position:absolute;left:400px;top:1228px;width:280px;height:5px;background:var(--orange);transform-origin:left center;border-radius:4px"></div>
+      <div id="avA" style="position:absolute;left:270px;top:1100px;width:260px;height:260px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:120px;box-shadow:0 0 0 10px rgba(255,255,255,.06)">A</div>
+      <div id="avB" style="position:absolute;left:550px;top:1100px;width:260px;height:260px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:120px;box-shadow:0 0 0 10px rgba(255,255,255,.06)">R</div>
+      <div id="matchb" style="position:absolute;left:340px;top:1395px;width:400px;text-align:center;font-size:30px;font-weight:700;letter-spacing:.2em;text-transform:uppercase"><span style="padding:14px 28px;border-radius:999px;background:#fff;color:#111;white-space:nowrap">It's a match</span></div>
+      <div class="chip" id="c1" style="left:90px;top:900px;background:linear-gradient(95deg,#4C6FFF,#79B8FF)">Study Buddy</div>
+      <div class="chip" id="c2" style="left:640px;top:930px;background:linear-gradient(95deg,#FF2E6E,#FF8FB1)">Run Partner</div>
+      <div class="chip" id="c3" style="left:470px;top:1560px;background:linear-gradient(95deg,#7A3CFF,#D07BFF)">Candid Conversation</div>
+      <div class="chip" id="c4" style="left:90px;top:1520px;background:linear-gradient(95deg,#FF4A1C,#FFC300)">Turf Cricket</div>
+    </div>
+  </div>
+
+  <!-- S6 HANGOUT -->
+  <div class="scene" id="s6">
+    <video id="v-e5" class="clip full" src="assets/vmedia/event5v.mp4" data-start="31.2" data-duration="6.4" data-media-start="1" data-track-index="1" muted playsinline></video>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.72) 38%,rgba(0,0,0,.35) 70%,rgba(0,0,0,.6) 100%)"></div>
+    <div class="ctr" style="position:absolute;left:50px;right:50px;top:180px">
+      <div class="eyebrow"><b></b>04 &nbsp;Hangout<b></b></div>
+      <div style="margin-top:24px">
+        <div class="line" style="font-size:44px;color:var(--mute)"><span class="w">From</span> <span class="w">spontaneous</span> <span class="w">plans,</span></div>
+        <div class="line" style="font-size:44px;color:var(--mute)"><span class="w">to</span> <span class="w">finding</span> <span class="w">people</span> <span class="w">to</span> <span class="w">hang</span> <span class="w">out</span> <span class="w">with.</span></div>
+        <div class="line serif" style="font-size:118px;line-height:1.04;margin-top:22px"><span class="w">Make</span> <span class="w">things</span> <span class="w">happen</span></div>
+        <div class="line serif" style="font-size:118px;line-height:1.04"><span class="w">with</span> <span class="w it grad-k">Hangout.</span></div>
+      </div>
+    </div>
+    <div style="position:absolute;left:170px;top:800px;perspective:2000px">
+      <div class="phone" id="ph6" style="position:relative">
+        <div class="screen">
+          <img src="assets/media/Hangout_Static.png" alt="" />
+          <video id="v-central-hang" class="clip" src="assets/media/Central_Raw.mp4" data-start="31.3" data-duration="3.9" data-media-start="6.5" data-track-index="2" muted playsinline></video>
+        </div>
+        <div class="notch"></div><div class="glare"></div>
+      </div>
+    </div>
+    <div id="s6card" style="position:absolute;left:420px;top:1440px;width:600px;height:374px;border-radius:28px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.15);background:#000">
+      <video id="v-hang" class="clip" src="assets/media/Hangout_Recording.mp4" data-start="32.3" data-duration="4.02" data-media-start="0" data-track-index="3" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+    </div>
+  </div>
+
+  <!-- S7 EXPLORE -->
+  <div class="scene" id="s7">
+    <div id="s7k" style="position:absolute;inset:0">
+      <div id="lf" style="position:absolute;left:0;right:0;top:640px;text-align:center;font-size:42px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)">Looking for&#8230;</div>
+      <div id="k1" class="disp ctr" style="position:absolute;left:0;right:0;top:740px;font-size:170px;line-height:1.02">A<br>competition?</div>
+      <div id="k2" class="disp grad-o ctr" style="position:absolute;left:0;right:0;top:740px;font-size:210px;line-height:1.02">A<br>flatmate?</div>
+      <div id="k3" class="disp grad-b ctr" style="position:absolute;left:0;right:0;top:740px;font-size:210px;line-height:1.02">Surveys<br>filled?</div>
+    </div>
+    <div id="s7e" style="position:absolute;inset:0">
+      <div id="s7t" class="ctr" style="position:absolute;left:0;right:0;top:180px"><div class="eyebrow"><b></b>05 &nbsp;Explore<b></b></div></div>
+      <div style="position:absolute;left:305px;top:250px;perspective:2000px;transform:scale(.8);transform-origin:50% 0">
+        <div class="phone" id="ph7" style="position:relative">
+          <div class="screen"><img src="assets/media/Explore.png" alt="" /></div>
+          <div class="notch"></div><div class="glare"></div>
+        </div>
+      </div>
+      <div class="glass tile" id="t1" style="left:70px;top:1100px"><div class="t">Competitions</div><div class="s">Fests, hackathons</div><div class="ic" style="background:var(--orange)"></div></div>
+      <div class="glass tile" id="t4" style="left:565px;top:1100px"><div class="t">Find a Flatmate</div><div class="s">Roommate and PG leads</div><div class="ic" style="background:var(--blue)"></div></div>
+      <div class="glass tile" id="t2" style="left:70px;top:1250px"><div class="t">Buy &amp; Sell</div><div class="s">Campus marketplace</div><div class="ic" style="background:var(--pink)"></div></div>
+      <div class="glass tile" id="t5" style="left:565px;top:1250px"><div class="t">Surveys</div><div class="s">Fill surveys. Earn cred.</div><div class="ic" style="background:var(--orange)"></div></div>
+      <div class="glass tile" id="t3" style="left:70px;top:1400px"><div class="t">Events</div><div class="s">Across Delhi University</div><div class="ic" style="background:var(--purple)"></div></div>
+      <div class="glass tile" id="t6" style="left:565px;top:1400px"><div class="t">Societies</div><div class="s">Discover societies</div><div class="ic" style="background:var(--pink)"></div></div>
+      <div id="s7c" class="ctr" style="position:absolute;left:40px;right:40px;top:1580px">
+        <div class="line serif" style="font-size:96px;line-height:1.05"><span class="w">Everything</span> <span class="w">for</span> <span class="w">college.</span></div>
+        <div class="line serif it" style="font-size:96px;line-height:1.05"><span class="w grad-o">All in one place.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S8 PROFILE -->
+  <div class="scene" id="s8">
+    <div class="ctr" style="position:absolute;left:40px;right:40px;top:180px">
+      <div class="eyebrow"><b></b>06 &nbsp;Profile<b></b></div>
+      <div style="margin-top:20px">
+        <div class="line serif" style="font-size:118px;line-height:1.02"><span class="w">Create</span> <span class="w">an</span> <span class="w it grad-p">aesthetic</span></div>
+        <div class="line serif" style="font-size:118px;line-height:1.02"><span class="w">profile.</span></div>
+      </div>
+    </div>
+    <div style="position:absolute;left:560px;top:1000px;perspective:2000px">
+      <div class="phone" id="ph8" style="position:relative">
+        <div class="screen">
+          <video id="v-prof" class="clip" src="assets/media/Profile-Post-Comment_Raw.mp4" data-start="46.6" data-duration="7.5" data-media-start="0" data-track-index="2" muted playsinline></video>
+        </div>
+        <div class="notch"></div><div class="glare"></div>
+      </div>
+    </div>
+    <div id="pcard" style="position:absolute;left:70px;top:520px;width:940px;height:420px;border-radius:34px;padding:3px;background:linear-gradient(140deg,#7A3CFF,#FF2E6E,#FFC300)">
+      <div style="position:relative;width:100%;height:100%;border-radius:31px;background:#0d0b10;padding:38px 44px">
+        <div style="display:flex;align-items:center;gap:30px">
+          <div style="width:130px;height:130px;border-radius:50%;background:var(--purple);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:72px">A</div>
+          <div><div style="font-size:46px;font-weight:700">Aanya</div><div style="font-size:28px;color:var(--mute);margin-top:6px">Hansraj &middot; 2nd Year &middot; Economics</div></div>
+        </div>
+        <div class="serif it" style="font-size:48px;margin-top:28px;line-height:1.15;color:#EDE6FF">chai &gt; coffee. always at the fest.</div>
+        <div style="display:flex;gap:48px;margin-top:24px;font-size:28px;color:var(--mute)">
+          <div><b style="font-size:38px;color:#fff">128</b> posts</div>
+          <div><b style="font-size:38px;color:#fff">2.4k</b> connections</div>
+        </div>
+      </div>
+    </div>
+    <div class="chip" id="st1" style="left:70px;top:1080px;background:linear-gradient(95deg,#7A3CFF,#D07BFF);transform:rotate(-4deg)">Film photography</div>
+    <div class="chip" id="st2" style="left:110px;top:1210px;background:linear-gradient(95deg,#4C6FFF,#79B8FF);transform:rotate(3deg)">Indie music</div>
+    <div class="chip" id="st3" style="left:80px;top:1340px;background:linear-gradient(95deg,#FF4A1C,#FFC300);transform:rotate(-3deg)">Hansraj '27</div>
+    <div id="realyou" class="serif it grad-k" style="position:absolute;left:70px;top:1480px;width:470px;font-size:110px;line-height:1">the real you.</div>
+  </div>
+
+  <!-- S9 DESERVES MORE -->
+  <div class="scene" id="s9">
+    <video id="v-e1b" class="clip full" src="assets/vmedia/event1v.mp4" data-start="54.0" data-duration="1.1" data-media-start="5" data-track-index="1" muted playsinline></video>
+    <video id="v-e4b" class="clip full" src="assets/vmedia/event4v.mp4" data-start="55.1" data-duration="1.1" data-media-start="1.8" data-track-index="1" muted playsinline></video>
+    <video id="v-e2b" class="clip full" src="assets/vmedia/event2v.mp4" data-start="56.2" data-duration="1.0" data-media-start="6" data-track-index="1" muted playsinline></video>
+    <video id="v-e3b" class="clip full" src="assets/vmedia/event3v.mp4" data-start="57.2" data-duration="1.15" data-media-start="4" data-track-index="1" muted playsinline></video>
+    <div style="position:absolute;inset:0;background:rgba(0,0,0,.62)"></div>
+    <div class="ctr" style="position:absolute;left:40px;right:40px;top:640px">
+      <div class="line" style="font-size:58px;font-weight:500"><span class="w">Your</span> <span class="w">college</span> <span class="w">life</span> <span class="w">deserves</span></div>
+      <div class="line serif it" style="font-size:170px;line-height:1.05"><span class="w grad-o">more than</span></div>
+      <div style="position:relative;display:inline-block;margin-top:6px">
+        <div class="line serif" style="font-size:112px;line-height:1.1"><span class="w">just</span> <span class="w">another</span></div>
+        <div id="strike" style="position:absolute;left:-10px;right:-10px;top:56%;height:10px;background:var(--orange);border-radius:6px;transform-origin:left center"></div>
+      </div><br>
+      <div style="position:relative;display:inline-block">
+        <div class="line serif" style="font-size:112px;line-height:1.1"><span class="w">social</span> <span class="w">network.</span></div>
+        <div id="strike2" style="position:absolute;left:-10px;right:-10px;top:56%;height:10px;background:var(--orange);border-radius:6px;transform-origin:left center"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S10 OUTRO -->
+  <div class="scene" id="s10">
+    <div id="deserves" class="serif it" style="position:absolute;left:0;right:0;top:680px;text-align:center;font-size:90px;color:var(--mute)">It deserves</div>
+    <div id="logo2-wrap" style="position:absolute;left:50%;top:50%;width:940px;height:313px;margin:-140px 0 0 -470px">
+      <img id="logo2" src="assets/media/Unrest_WordmarkLogo_transparent.png" style="width:100%;height:100%;object-fit:contain" alt="Unrest" />
+    </div>
+    <div id="tl1" style="position:absolute;left:0;right:0;top:1200px;text-align:center;font-size:52px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;line-height:1.5">
+      <div id="tl-a">Your Campus.</div><div id="tl-b" class="grad-o">Your Network.</div>
+    </div>
+    <div id="cta" style="position:absolute;left:0;right:0;top:1440px;text-align:center">
+      <span style="display:inline-block;padding:20px 50px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);font-size:36px;font-weight:500;letter-spacing:.06em">unrestdu.in</span>
+    </div>
+  </div>
+
+  <div id="flash"></div>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+
+  <audio id="mix" src="audio/final_mix.m4a" data-start="0" data-duration="65" data-track-index="0" data-volume="1"></audio>
+</div>
+
+<script>
+(function(){
+  const tl = gsap.timeline({ paused: true });
+  const E = "power3.out";
+  const q = (s) => document.querySelectorAll(s);
+  function sceneIn(id, t, d=0.45){ tl.set(id,{visibility:"visible"},t); tl.fromTo(id,{opacity:0,scale:1.04},{opacity:1,scale:1,duration:d,ease:E},t); }
+  function sceneOut(id, t, d=0.35){ tl.to(id,{opacity:0,scale:0.97,duration:d,ease:"power2.in"},t); tl.set(id,{visibility:"hidden"},t+d); }
+  function words(sel, t, stagger=0.06, d=0.6){ tl.fromTo(sel,{yPercent:115,opacity:0},{yPercent:0,opacity:1,duration:d,ease:"power4.out",stagger},t); }
+  function wordAt(el, t){ tl.fromTo(el,{yPercent:115,opacity:0},{yPercent:0,opacity:1,duration:0.5,ease:"power4.out"},t); }
+  function popIn(sel, t, from=0.4){ tl.fromTo(sel,{opacity:0,scale:from},{opacity:1,scale:1,duration:0.5,ease:"back.out(2.2)"},t); }
+  function flash(t, a=0.55){ tl.fromTo("#flash",{opacity:a},{opacity:0,duration:0.35,ease:"power2.out",immediateRender:false},t); }
+  function shake(sel, t, amp=14){ const xs=[amp,-amp*.8,amp*.6,-amp*.4,amp*.2,0]; xs.forEach((x,i)=>tl.to(sel,{x:x,y:(i%2?1:-1)*amp*.5*(1-i/6),duration:0.04,ease:"none"},t+i*0.04)); }
+
+  tl.to("#blobA",{opacity:.22,duration:2},3);
+  tl.to("#blobB",{opacity:.18,duration:2},5);
+  tl.to("#blobC",{opacity:.10,duration:2},8);
+  tl.to("#blobA",{x:300,y:600,duration:30,ease:"sine.inOut"},3);
+  tl.to("#blobA",{x:0,y:200,duration:32,ease:"sine.inOut"},33);
+  tl.to("#blobB",{x:-300,y:-700,duration:30,ease:"sine.inOut"},5);
+  tl.to("#blobB",{x:0,y:0,duration:30,ease:"sine.inOut"},35);
+  tl.to("#blobC",{x:-200,y:-400,duration:28,ease:"sine.inOut"},8);
+  tl.to("#blobC",{x:150,y:300,duration:28,ease:"sine.inOut"},36);
+  for(let i=0;i<130;i++){ tl.set("#grain",{x:((i*137)%300)-150,y:((i*251)%300)-150},i*0.5); }
+
+  // S0
+  tl.set("#s0",{visibility:"visible",opacity:1},0);
+  [["#co1",0],["#co2",0.62],["#co3",1.22]].forEach(([s,t],i)=>{
+    tl.fromTo(s,{opacity:0,scale:1.35,filter:"blur(12px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.28,ease:"power4.out"},t);
+    tl.to(s,{opacity:0,duration:0.08},t+(i==2?0.6:0.55));
+    if(i>0) flash(t,0.45);
+  });
+  tl.set("#s0",{visibility:"hidden",opacity:0},1.88);
+
+  // S1
+  tl.set("#s1",{visibility:"visible",opacity:1},1.88);
+  tl.fromTo("#intro-word",{opacity:0,y:20,scale:1.15},{opacity:1,y:0,scale:1,duration:0.8,ease:E},1.9);
+  tl.fromTo("#logo",{opacity:0,scale:1.25,filter:"blur(30px)",clipPath:"inset(0 100% 0 0)"},{opacity:1,scale:1,filter:"blur(0px)",clipPath:"inset(0 0% 0 0)",duration:0.9,ease:"expo.out"},2.42);
+  flash(2.48,0.35);
+  tl.fromTo("#sweep",{opacity:1,backgroundPosition:"-600px 0"},{opacity:1,backgroundPosition:"600px 0",duration:1.0,ease:"power2.inOut"},2.7);
+  tl.set("#sweep",{opacity:0},3.7);
+  tl.to("#intro-word",{opacity:0,y:-20,duration:0.3},3.25);
+  tl.to("#logo-wrap",{y:-440,scale:0.62,duration:0.8,ease:"expo.inOut"},3.25);
+  tl.fromTo("#s1card",{opacity:0,clipPath:"inset(48% 48% 48% 48% round 44px)"},{opacity:1,clipPath:"inset(0% 0% 0% 0% round 44px)",duration:1.0,ease:"expo.inOut"},3.3);
+  const tw=q("#tag .w"); tl.set(tw,{yPercent:115,opacity:0},0);
+  [3.4,3.58,3.82,4.3,4.86,5.3].forEach((t,i)=>wordAt(tw[i],t));
+  tl.fromTo("#tag-cs",{yPercent:115,opacity:0,scale:.9},{yPercent:0,opacity:1,scale:1,duration:0.7,ease:"back.out(1.8)"},5.82);
+  tl.to("#s1card",{scale:1.04,duration:4,ease:"none"},3.3);
+  tl.to(["#tag","#s1card"],{opacity:0,y:-40,duration:0.35,ease:"power2.in"},7.0);
+  tl.to("#logo-wrap",{opacity:0,duration:0.3},7.05);
+  tl.set("#s1",{visibility:"hidden"},7.4);
+  tl.fromTo("#mini-logo",{opacity:0,y:-20},{opacity:.9,y:0,duration:0.6,ease:E},7.3);
+
+  // S3
+  sceneIn("#s3",7.25);
+  tl.set(["#s3b","#cw1","#cw2"],{opacity:0},0);
+  tl.fromTo("#ph3",{y:1100,rotationX:25,rotationZ:-6},{y:0,rotationX:8,rotationZ:0,duration:1.1,ease:"expo.out"},7.25);
+  tl.to("#ph3",{rotationX:2,rotationY:-6,duration:9,ease:"sine.inOut"},8.4);
+  tl.fromTo("#s3-eb",{opacity:0,y:-20},{opacity:1,y:0,duration:0.5},7.3);
+  tl.set("#s3-h1 .w",{yPercent:115,opacity:0},0);
+  wordAt(q("#s3-h1 .w")[0],7.44); wordAt(q("#s3-h1 .w")[1],9.98);
+  tl.set("#s3-pills .pill",{opacity:0,y:30},0);
+  [["#p-uni",8.16],["#p-col",9.08],["#p-cou",9.76]].forEach(([s,t],i,arr)=>{
+    tl.to(s,{opacity:1,y:0,duration:0.4,ease:"back.out(2)"},t-0.05);
+    tl.to(s,{backgroundColor:"#F5F0E8",color:"#111111",borderColor:"#F5F0E8",scale:1.08,duration:0.25},t);
+    if(i>0) tl.to(arr[i-1][0],{backgroundColor:"rgba(255,255,255,0.04)",color:"rgba(245,240,232,0.62)",borderColor:"rgba(255,255,255,0.22)",scale:1,duration:0.25},t);
+  });
+  tl.to(["#s3-h1","#s3-pills","#s3-eb"],{opacity:0,y:-30,duration:0.35,ease:"power2.in"},10.6);
+  tl.set("#s3b",{opacity:1},10.8);
+  tl.set("#s3b .w",{yPercent:115,opacity:0},0);
+  wordAt(q("#s3b .w")[0],10.84); wordAt(q("#s3b .w")[1],11.04);
+  words(Array.from(q("#s3b .w")).slice(2),11.6,0.17,0.5);
+  tl.fromTo("#cw1",{opacity:0,x:-80},{opacity:1,x:0,duration:0.6,ease:"back.out(1.6)"},13.3);
+  tl.fromTo("#cw2",{opacity:0,x:80},{opacity:1,x:0,duration:0.6,ease:"back.out(1.6)"},15.5);
+  tl.fromTo("#n1",{opacity:0,scale:.5,y:20},{opacity:1,scale:1,y:0,duration:0.5,ease:"back.out(2)"},12.2);
+  tl.fromTo("#n2",{opacity:0,scale:.5,y:20},{opacity:1,scale:1,y:0,duration:0.5,ease:"back.out(2)"},14.1);
+  tl.to("#n1",{y:-30,duration:4.5,ease:"sine.inOut"},12.7);
+  tl.to("#n2",{y:-30,duration:3,ease:"sine.inOut"},14.6);
+  tl.to(["#n1","#n2"],{opacity:0,duration:0.3},16.9);
+  sceneOut("#s3",17.25);
+
+  // S4
+  sceneIn("#s4",17.5);
+  tl.fromTo("#s4card",{y:500,rotation:-6,opacity:0},{y:0,rotation:-2,opacity:1,duration:0.9,ease:"expo.out"},17.5);
+  tl.to("#s4card",{rotation:0,y:-14,duration:4.5,ease:"sine.inOut"},18.4);
+  const s4w=q("#s4 .w"); tl.set(s4w,{yPercent:115,opacity:0},0);
+  wordAt(s4w[0],17.82); wordAt(s4w[1],18.12);
+  [19.0,19.24,19.86,20.18,20.44].forEach((t,i)=>wordAt(s4w[2+i],t));
+  tl.set("#exact",{opacity:0},0);
+  tl.fromTo("#exact",{opacity:0,scale:3,rotation:-6},{opacity:1,scale:1,rotation:-2,duration:0.2,ease:"power4.in"},20.42);
+  flash(20.62,0.4); shake("#s4",20.62,18);
+  wordAt(s4w[7],20.8);
+  popIn("#b1",21.3,0.3); popIn("#b3",21.6,0.3); popIn("#b2",21.9,0.3);
+  sceneOut("#s4",22.3,0.3);
+
+  // S5
+  sceneIn("#s5",22.55);
+  tl.fromTo("#marq",{x:0},{x:-1600,duration:8.7,ease:"none"},22.55);
+  const s5w=q("#s5h .w"); tl.set(s5w,{yPercent:115,opacity:0},0);
+  [22.86,23.14,23.38,23.56,23.7,23.94,24.26].forEach((t,i)=>wordAt(s5w[i],t));
+  tl.fromTo("#s5vid",{y:400,opacity:0,rotationX:30},{y:0,opacity:1,rotationX:0,duration:0.8,ease:"expo.out"},22.9);
+  tl.set("#s5m",{opacity:0},0);
+  tl.to("#s5h",{y:-80,opacity:0,duration:0.4,ease:"power2.in"},24.9);
+  tl.to("#s5vid",{y:820,scale:0.9,duration:0.6,ease:"expo.inOut"},24.9);
+  tl.to("#s5vid",{opacity:0,y:900,duration:0.4},26.2);
+  tl.set("#s5m",{opacity:1},25.0);
+  tl.set(["#m1 .w","#m3 .w","#m4 .w"],{yPercent:115,opacity:0},0);
+  tl.fromTo("#avA",{x:-500,opacity:0},{x:0,opacity:1,duration:0.7,ease:"expo.out"},25.08);
+  tl.fromTo("#avB",{x:500,opacity:0},{x:0,opacity:1,duration:0.7,ease:"expo.out"},25.08);
+  tl.fromTo("#link",{scaleX:0},{scaleX:1,duration:0.4},25.6);
+  popIn("#matchb",26.0,0.3);
+  tl.fromTo("#ring",{scale:0,opacity:0},{scale:1,opacity:1,duration:0.8,ease:E},25.3);
+  tl.fromTo("#ring2",{scale:0,opacity:0,rotation:0},{scale:1.15,opacity:1,rotation:90,duration:6,ease:"sine.out"},25.5);
+  popIn("#c1",26.04,0.2); popIn("#c2",26.42,0.2); popIn("#c4",27.3,0.2); popIn("#c3",27.96,0.2);
+  const mw=q("#m1 .w"); wordAt(mw[0],25.3); wordAt(mw[1],27.22);
+  wordAt("#m3 .w",29.1); wordAt("#m4 .w",29.66);
+  tl.to("#ring",{scale:2.2,opacity:0,duration:1.3,ease:"power2.out"},29.66);
+  tl.fromTo("#ring2",{borderColor:"rgba(255,138,0,0.5)"},{borderColor:"rgba(255,138,0,0.9)",duration:0.4},29.66);
+  tl.to(["#avA","#avB"],{scale:1.06,duration:0.25,yoyo:true,repeat:1},26.0);
+  sceneOut("#s5",31.0);
+
+  // S6
+  sceneIn("#s6",31.25);
+  tl.fromTo("#ph6",{y:1100,rotationY:25,rotationZ:6},{y:0,rotationY:10,rotationZ:-2,duration:1.1,ease:"expo.out"},31.25);
+  tl.to("#ph6",{rotationY:3,duration:5,ease:"sine.inOut"},32.4);
+  tl.fromTo("#s6card",{opacity:0,scale:.6,x:150,rotation:6},{opacity:1,scale:1,x:0,rotation:-2,duration:0.7,ease:"back.out(1.7)"},32.3);
+  tl.to("#s6card",{y:-20,duration:4,ease:"sine.inOut"},33);
+  const s6w=q("#s6 .w"); tl.set(s6w,{yPercent:115,opacity:0},0);
+  [31.6,31.74,32.16,33.22,33.36,33.6,33.98,34.24,34.4,34.58,35.12,35.34,35.54,36.46,36.7].forEach((t,i)=>wordAt(s6w[i],t));
+  tl.fromTo(s6w[14],{scale:.8},{scale:1,duration:0.5,ease:"back.out(2)"},36.7);
+  sceneOut("#s6",37.25,0.3);
+
+  // S7
+  sceneIn("#s7",37.55,0.2);
+  tl.set(["#k1","#k2","#k3"],{opacity:0},0);
+  tl.set("#s7e",{opacity:0},0);
+  tl.fromTo("#lf",{opacity:0,y:20},{opacity:1,y:0,duration:0.4},37.78);
+  [["#k1",38.4],["#k2",39.42],["#k3",40.74]].forEach(([s,t],i,arr)=>{
+    if(i>0) tl.to(arr[i-1][0],{opacity:0,scale:.85,duration:0.12},t-0.12);
+    tl.fromTo(s,{opacity:0,scale:2.2},{opacity:1,scale:1,duration:0.18,ease:"power4.in"},t-0.18);
+    flash(t,0.3); shake("#s7k",t,16);
+  });
+  tl.to("#s7k",{opacity:0,scale:1.15,filter:"blur(10px)",duration:0.35,ease:"power2.in"},41.55);
+  tl.set("#s7e",{opacity:1},41.85);
+  tl.fromTo("#ph7",{y:1100,scale:.9},{y:0,scale:1,duration:0.9,ease:"expo.out"},41.85);
+  tl.fromTo("#s7t",{opacity:0,y:-20},{opacity:1,y:0,duration:0.5},41.98);
+  ["#t1","#t4","#t2","#t5","#t3","#t6"].forEach((s,i)=>{
+    const t=42.6+i*0.25, left=(i%2===0);
+    tl.fromTo(s,{opacity:0,x:left?220:-220,y:-260,scale:.5},{opacity:1,x:0,y:0,scale:1,duration:0.6,ease:"back.out(1.6)"},t);
+  });
+  const s7w=q("#s7c .w"); tl.set(s7w,{yPercent:115,opacity:0},0);
+  [43.08,43.4,44.52,45.3].forEach((t,i)=>wordAt(s7w[i],t));
+  sceneOut("#s7",46.4,0.3);
+
+  // S8
+  sceneIn("#s8",46.65);
+  tl.fromTo("#ph8",{y:1100,rotationY:-25},{y:0,rotationY:-10,duration:1.1,ease:"expo.out"},46.65);
+  tl.to("#ph8",{rotationY:-3,duration:6,ease:"sine.inOut"},47.8);
+  const s8w=q("#s8 .line .w"); tl.set(s8w,{yPercent:115,opacity:0},0);
+  [46.9,47.26,47.5,47.8].forEach((t,i)=>wordAt(s8w[i],t));
+  tl.fromTo("#pcard",{opacity:0,y:80,rotation:3,filter:"saturate(0)"},{opacity:1,y:0,rotation:0,filter:"saturate(0)",duration:0.8,ease:"expo.out"},48.3);
+  tl.to("#pcard",{filter:"saturate(1)",duration:0.8},49.4);
+  popIn("#st1",51.32,0.2); popIn("#st2",51.6,0.2); popIn("#st3",52.14,0.2);
+  tl.fromTo("#realyou",{opacity:0,y:40,scale:.9},{opacity:1,y:0,scale:1,duration:0.6,ease:"back.out(2)"},53.08);
+  sceneOut("#s8",53.85,0.2);
+
+  // S9
+  sceneIn("#s9",54.0,0.2);
+  tl.to("#mini-logo",{opacity:0,duration:0.3},54.0);
+  const s9w=q("#s9 .w"); tl.set(s9w,{yPercent:115,opacity:0},0);
+  [54.3,54.42,54.7,55.14].forEach((t,i)=>wordAt(s9w[i],t));
+  tl.fromTo(s9w[4],{yPercent:115,opacity:0,scale:.8},{yPercent:0,opacity:1,scale:1,duration:0.6,ease:"back.out(2)"},55.58);
+  [56.28,56.5,56.96,57.22].forEach((t,i)=>wordAt(s9w[5+i],t));
+  tl.fromTo("#strike",{scaleX:0},{scaleX:1,duration:0.25,ease:"power3.inOut"},57.55);
+  tl.fromTo("#strike2",{scaleX:0},{scaleX:1,duration:0.25,ease:"power3.inOut"},57.75);
+  [55.1,56.2,57.2].forEach(t=>flash(t,0.25));
+  tl.to("#s9",{opacity:0,duration:0.15},58.2);
+  tl.set("#s9",{visibility:"hidden"},58.35);
+
+  // S10
+  tl.set("#s10",{visibility:"visible",opacity:1},58.3);
+  tl.fromTo("#deserves",{opacity:0,y:30},{opacity:1,y:0,duration:0.4,ease:E},58.38);
+  tl.fromTo("#logo2",{opacity:0,scale:2.4,filter:"blur(20px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.3,ease:"power4.in"},58.45);
+  flash(58.74,0.7); shake("#s10",58.74,22);
+  tl.fromTo("#logo2-wrap",{scale:1},{scale:1.06,duration:6,ease:"sine.out"},58.8);
+  tl.fromTo("#tl-a",{opacity:0,y:30,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.6,ease:E},60.3);
+  tl.fromTo("#tl-b",{opacity:0,y:30,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.6,ease:E},61.16);
+  tl.fromTo("#cta",{opacity:0,y:30},{opacity:1,y:0,duration:0.6,ease:E},62.2);
+  tl.to("#s10",{opacity:0,duration:0.8,ease:"power2.in"},64.1);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+})();
+</script>
+</body>
+</html>
