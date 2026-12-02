@@ -2,6 +2,8 @@
 
 ## Instagram / Facebook caption
 
+💬 Comment "DAY2" and I'll DM you the FREE PDF guide (saare links + install commands + ready prompts) 📩
+
 Claude ko FULL POWER chahiye? ⚡🔋
 
 Day 1 ke 10 repos se Claude 50% charge hua tha…
@@ -20,7 +22,6 @@ Aaj ke ye 10 GitHub repos laga do: 100% POWER unlock! 🚀
 
 Claude + 20 Repos = POORI COMPANY! 🏢
 
-💬 Comment "DAY2" and I'll DM you the FREE PDF guide (links + install commands + ready prompts)
 📌 Save karo, baad mein kaam aayega
 👉 Day 3 miss mat karna. Follow @GrowthXTech
 
