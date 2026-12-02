@@ -1,0 +1,10 @@
+# Converted footage (rebuild from the Google Drive folder; see README)
+assets/media/*.mp4
+# Large intermediates
+audio/*.wav
+!audio/vo_track.wav
+.hyperframes/
+renders/*.partial*
+node_modules/
+renders/work-*/
+renders/.*
