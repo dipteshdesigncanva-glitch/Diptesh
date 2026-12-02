@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts-local.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#c{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#FFFFFF 0%,#F6F1EA 50%,#EADFD3 100%);font-family:Inter,sans-serif}
+.abs{position:absolute}
+.anton{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.98;white-space:nowrap}
+.cav{font-family:Caveat,cursive;font-weight:700}
+.tile{position:absolute;width:118px;height:118px;border-radius:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 30px rgba(0,0,0,.2)}
+.tile svg{width:68px;height:68px}
+.center{left:0;width:1080px;text-align:center}
+</style></head><body><div id="c">
+ <div class="abs anton" style="left:-40px;top:1020px;font-size:620px;color:#FF6B1A;opacity:.08;letter-spacing:8px">DAY2</div>
+ <div class="abs" style="left:90px;top:960px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,#FFB066 0%,#FF7A26 45%,rgba(255,107,26,0) 70%);opacity:.8"></div>
+
+ <!-- top bar -->
+ <div class="abs anton" style="left:60px;top:90px;background:#141414;color:#FFD978;font-size:64px;padding:8px 30px;border-radius:20px;transform:rotate(-3deg)">DAY 2</div>
+ <img class="abs" src="img/logo_wide.png" style="right:60px;top:84px;width:300px;border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.3)">
+
+ <!-- headline -->
+ <div class="abs cav center" style="top:250px;font-size:92px;color:#141414">Bhai, ye nahi jaante?</div>
+ <div class="abs anton center" style="top:360px;font-size:290px;color:#FF6B1A;text-shadow:10px 10px 0 #141414">CLAUDE</div>
+ <div class="abs anton center" style="top:670px;font-size:170px;color:#141414">+10 MORE</div>
+ <div class="abs center" style="top:870px"><span class="anton" style="display:inline-block;font-size:120px;color:#fff;background:#E8341C;padding:10px 40px 16px;border-radius:28px;box-shadow:0 12px 0 #8f1a08;transform:rotate(-2deg)">GITHUB REPOS</span></div>
+
+ <div id="tiles"></div>
+ <img class="abs" src="img/char_shock.png" style="left:50%;transform:translateX(-50%);bottom:-10px;height:860px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.3))">
+
+ <!-- battery -->
+ <div class="abs" style="left:60px;top:1110px;transform:rotate(-6deg)">
+   <div class="cav" style="font-size:66px;color:#18A84A;margin:0 0 6px 10px">FULL POWER!</div>
+   <div style="position:relative;width:270px;height:118px;border:10px solid #141414;border-radius:24px;padding:8px;background:#fff;box-shadow:0 0 50px rgba(34,197,94,.6)">
+     <div style="height:100%;width:100%;background:#22C55E;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:Anton;font-size:60px;color:#fff">100%</div>
+     <div style="position:absolute;right:-30px;top:26px;width:18px;height:48px;background:#141414;border-radius:0 10px 10px 0"></div>
+   </div>
+ </div>
+</div>
+<script>
+const I={bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',docs:'<rect x="7" y="3" width="13" height="16" rx="2"/><path d="M10 8h7M10 12h7M10 16h4"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/>',book:'<path d="M2 5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16a2 2 0 0 0-2-2H2z"/><path d="M22 5a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h8z"/>',browser:'<rect x="2" y="3" width="20" height="15" rx="2"/><path d="M2 7.5h20"/><path d="M11 11l8 3-3.5 1.2L14 19z"/>',check:'<path d="M3 6l2 2 3.5-3.5M3 13l2 2 3.5-3.5"/><path d="M12 6.5h9M12 13.5h9M12 20h9M3.5 20h4"/>',team:'<circle cx="9" cy="8" r="3.2"/><circle cx="17.5" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 14.2c3 0 5.5 2.2 5.5 5.8"/>',chart:'<path d="M3 21h18"/><path d="M6 21v-7M11 21V5M16 21v-10M21 21V9"/>',route:'<path d="M3 12h6l4-6h7M13 18h7M9 12l4 6"/><path d="M17 3l3 3-3 3M17 15l3 3-3 3"/>'};
+const T=[['bolt','#7C3AED',860,1110,10],['book','#0F9F8F',900,1330,-8],['browser','#2563EB',60,1420,8],['route','#EA580C',880,1560,12],['chart','#16A34A',90,1620,-10],['docs','#D9643A',920,960,-6]];
+const box=document.getElementById('tiles');
+T.forEach(([k,c,x,y,r])=>{const d=document.createElement('div');d.className='tile';d.style.cssText=`left:${x}px;top:${y}px;background:${c};transform:rotate(${r}deg)`;d.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;box.appendChild(d)});
+</script></body></html>
