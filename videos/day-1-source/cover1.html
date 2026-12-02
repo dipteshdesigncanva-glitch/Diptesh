@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts-local.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+#c{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 70% 45%,#FFFFFF 0%,#F6F1EA 50%,#EADFD3 100%);font-family:Inter,sans-serif}
+.abs{position:absolute}
+.anton{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.98;white-space:nowrap}
+.cav{font-family:Caveat,cursive;font-weight:700}
+.tile{position:absolute;width:120px;height:120px;border-radius:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 30px rgba(0,0,0,.2)}
+.tile svg{width:70px;height:70px}
+</style></head><body><div id="c">
+ <div class="abs anton" style="left:820px;top:40px;font-size:900px;color:#FF6B1A;opacity:.09;letter-spacing:10px">DAY2</div>
+ <!-- sunburst behind character -->
+ <div class="abs" style="left:1130px;top:110px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,#FFB066 0%,#FF7A26 45%,rgba(255,107,26,0) 70%);opacity:.75"></div>
+ <div id="tiles"></div>
+ <img class="abs" src="img/char_shock.png" style="left:1180px;bottom:-10px;height:900px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.3))">
+
+ <div class="abs" style="left:96px;top:70px;display:flex;gap:18px;align-items:center">
+   <div class="anton" style="background:#141414;color:#FFD978;font-size:62px;padding:8px 30px;border-radius:20px;transform:rotate(-3deg)">DAY 1</div>
+   <div class="cav" style="font-size:64px;color:#7a6f68">Claude series</div>
+ </div>
+ <div class="abs cav" style="left:100px;top:200px;font-size:84px;color:#141414">Bhai, ye nahi jaante?</div>
+ <div class="abs anton" style="left:92px;top:290px;font-size:300px;color:#FF6B1A;text-shadow:10px 10px 0 #141414">CLAUDE</div>
+ <div class="abs anton" style="left:96px;top:600px;font-size:170px;color:#141414">+ YE 10</div>
+ <div class="abs anton" style="left:96px;top:790px;font-size:118px;color:#fff;background:#E8341C;padding:10px 34px 16px;border-radius:26px;box-shadow:0 12px 0 #8f1a08;transform:rotate(-2deg)">GITHUB REPOS</div>
+ <!-- battery -->
+ <div class="abs" style="left:790px;top:640px;width:300px;height:130px;border:10px solid #141414;border-radius:26px;padding:9px;background:#fff;transform:rotate(-4deg);box-shadow:0 0 50px rgba(232,52,28,.55)">
+   <div style="height:100%;width:50%;background:#E8341C;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:Anton;font-size:66px;color:#fff">50%</div>
+   <div style="position:absolute;right:-32px;top:30px;width:20px;height:52px;background:#141414;border-radius:0 10px 10px 0"></div>
+ </div>
+ <div class="abs cav" style="left:812px;top:790px;font-size:76px;color:#E8341C;transform:rotate(-4deg)">AADHA POWER?</div>
+ <img class="abs" src="img/logo_wide.png" style="right:40px;top:40px;width:300px;border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.3)">
+</div>
+<script>
+const I={code:'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',reverse:'<path d="M4 8h14l-3.5-3.5"/><path d="M20 16H6l3.5 3.5"/>',pen:'<path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><circle cx="11" cy="11" r="2"/>',user:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',sparkle:'<path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9z"/><path d="M19 2v4M17 4h4"/>',layout:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 15h3v3"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',diagram:'<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/>'};
+const T=[['code','#2563EB',1150,150,-10],['pen','#DB2777',1690,170,12],['layout','#0EA5E9',1110,470,8],['sparkle','#7C3AED',1450,60,4]];
+const box=document.getElementById('tiles');
+T.forEach(([k,c,x,y,r])=>{const d=document.createElement('div');d.className='tile';d.style.cssText=`left:${x}px;top:${y}px;background:${c};transform:rotate(${r}deg)`;d.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;box.appendChild(d)});
+</script></body></html>

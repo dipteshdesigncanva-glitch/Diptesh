@@ -1,0 +1,201 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Claude + 10 Trending GitHub Repos | GrowthX Tech</title>
+<link rel="stylesheet" href="fonts-local.css">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:#151515;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#FBF8F4;padding:16mm 15mm 14mm}
+.page:last-child{page-break-after:auto}
+.anton{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px;line-height:1}
+.cav{font-family:Caveat,cursive;font-weight:700}
+.or{color:#FF6B1A}
+.foot{position:absolute;left:15mm;right:15mm;bottom:8mm;display:flex;justify-content:space-between;align-items:center;font-size:9pt;color:#9a918a;border-top:1px solid #eadfd3;padding-top:3mm}
+.foot img{height:7mm;border-radius:2mm}
+h2.sec{font-family:Anton;font-size:30pt;text-transform:uppercase;line-height:1}
+.kicker{font-family:Caveat;font-weight:700;font-size:18pt;color:#7a6f68}
+/* cover */
+.cover{background:#0E0E0E;color:#fff;padding:0}
+.cover .glow{position:absolute;right:-60mm;top:40mm;width:190mm;height:190mm;border-radius:50%;background:radial-gradient(circle,#FF7A26 0%,rgba(255,107,26,.35) 40%,rgba(255,107,26,0) 70%)}
+/* repo block */
+.repo{background:#fff;border:1px solid #eee3d8;border-radius:5mm;padding:5mm 6mm 4.5mm;margin-bottom:5mm;box-shadow:2.5mm 3mm 0 #FFE3A3;position:relative}
+.rhead{display:flex;align-items:center;gap:4mm;margin-bottom:1.5mm}
+.ricon{width:14mm;height:14mm;border-radius:4.5mm;display:flex;align-items:center;justify-content:center;flex:none}
+.ricon svg{width:8.5mm;height:8.5mm}
+.rnum{font-family:Inter;font-weight:800;font-size:9pt;color:#fff;background:#E8341C;border-radius:10mm;padding:1mm 3mm;display:inline-block;margin-bottom:1.5mm}
+.rname{font-family:Anton;font-size:21pt;text-transform:uppercase;line-height:1}
+.rtag{font-family:Caveat;font-weight:700;font-size:15pt;color:#E8641C;line-height:1.1}
+.rlink{margin-left:auto;font-size:8.5pt;font-weight:700;color:#2F6BFF;text-decoration:none;text-align:right;line-height:1.3;max-width:58mm;word-break:break-all}
+.lbl{font-weight:800;font-size:7.6pt;letter-spacing:1px;text-transform:uppercase;color:#FF6B1A;margin:2.2mm 0 .8mm}
+p,li{font-size:9.5pt;line-height:1.42;color:#3a3532}
+ul{padding-left:5mm}
+.code{background:#141414;color:#F5F5F5;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:8.2pt;line-height:1.45;border-radius:3mm;padding:2.4mm 3.5mm;white-space:pre-wrap;word-break:break-word}
+.code .c{color:#8b8b8b}
+.prompt{background:#FFF3E8;border-left:1.2mm solid #FF6B1A;border-radius:0 3mm 3mm 0;padding:2mm 3.5mm;font-size:9.3pt;font-style:italic;color:#4a3a2e}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+table{width:100%;border-collapse:collapse;font-size:9.6pt}
+td,th{padding:2.6mm 2.5mm;border-bottom:1px solid #eadfd3;text-align:left;vertical-align:middle}
+th{font-size:8pt;text-transform:uppercase;letter-spacing:1px;color:#9a918a}
+.mi{width:8mm;height:8mm;border-radius:2.2mm;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.mi svg{width:5mm;height:5mm}
+.note{background:#fff;border:1px dashed #e0c9b2;border-radius:3mm;padding:3.5mm 4.5mm;font-size:9.4pt;color:#5a4f47}
+</style></head><body>
+
+<!-- ============ COVER ============ -->
+<section class="page cover">
+  <div class="glow"></div>
+  <img src="img/logo_wide.png" style="position:absolute;left:15mm;top:15mm;height:17mm;border-radius:3mm">
+  <div style="position:absolute;right:15mm;top:17mm" class="anton"><span style="background:#FFD978;color:#141414;font-size:20pt;padding:2mm 5mm;border-radius:3mm;display:inline-block;transform:rotate(4deg)">FREE GUIDE</span></div>
+  <div style="position:absolute;left:15mm;top:52mm;width:120mm">
+    <div class="cav" style="font-size:24pt;color:#bdb3aa">Free toolkit · Claude series</div>
+    <div class="anton" style="font-size:66pt;color:#FF6B1A;margin-top:2mm">CLAUDE</div>
+    <div class="anton" style="font-size:40pt;margin-top:2mm">+ 10 GITHUB REPOS</div>
+    <div class="anton" style="font-size:22pt;color:#141414;background:#fff;display:inline-block;padding:2mm 4mm;border-radius:2.5mm;margin-top:4mm">FULL POWER GUIDE</div>
+    <p style="color:#d6ccc3;font-size:12pt;margin-top:7mm;line-height:1.55">Links, install commands, use-cases aur ready-to-copy prompts.<br>Sab ek jagah, simple Hinglish mein.</p>
+  </div>
+  <img src="img/char_peace.png" style="position:absolute;right:-6mm;bottom:0;height:150mm">
+  <div style="position:absolute;left:15mm;bottom:16mm;width:105mm">
+    <div style="display:flex;flex-wrap:wrap;gap:2.5mm" id="coverIcons"></div>
+    <p style="color:#9a918a;font-size:9pt;margin-top:6mm">Ye raha aapka free guide 🎁</p>
+  </div>
+</section>
+
+<!-- ============ INDEX ============ -->
+<section class="page">
+  <div class="kicker">Ek nazar mein</div>
+  <h2 class="sec">Claude ke <span class="or">10 power repos</span></h2>
+  <p style="margin:3mm 0 5mm;max-width:160mm">Claude already powerful hai. Ye 10 repos lagao aur <b>100%</b> power unlock karo. Neeche quick list hai, aage har repo ka detail page hai.</p>
+  <table id="idx"><tr><th>#</th><th></th><th>Repo</th><th>Kya karta hai</th><th>GitHub</th></tr></table>
+
+  <div class="grid2" style="margin-top:7mm">
+    <div class="note"><b style="color:#151515">✅ Pehle ye ready rakho</b>
+      <ul style="margin-top:1.5mm">
+        <li><b>Claude Code</b> installed (terminal mein <code>claude</code> chalna chahiye)</li>
+        <li><b>Node.js 18+</b> (npx / npm wale tools ke liye)</li>
+        <li><b>Python 3 + pip</b> (Scrapling) aur <b>Docker</b> (Onyx)</li>
+        <li>Git + ek test project folder</li>
+      </ul></div>
+    <div class="note"><b style="color:#151515">💡 Kaise use karein</b>
+      <ul style="margin-top:1.5mm">
+        <li>Ek-ek karke install karo, sab ek saath nahi</li>
+        <li><b>/plugin</b> wale commands Claude Code ke <i>andar</i> type karo</li>
+        <li><b>npx / git / pip</b> wale commands normal terminal mein</li>
+        <li>Install ke baad Claude Code restart karo</li>
+      </ul></div>
+  </div>
+  <div class="foot"><img src="img/logo_wide.png"><span>Claude + 10 GitHub Repos</span><span>2</span></div>
+</section>
+
+<!-- repo pages injected here -->
+<div id="repoPages"></div>
+
+<!-- ============ BONUS + CTA ============ -->
+<section class="page">
+  <div class="kicker">Bonus</div>
+  <h2 class="sec">Mera <span class="or">starter combo</span></h2>
+  <p style="margin:3mm 0 5mm">Confuse ho? Sirf ye 4 se start karo. Ye daily kaam mein sabse zyada farak dalte hain:</p>
+  <div class="grid2" id="combo"></div>
+
+  <h2 class="sec" style="font-size:22pt;margin-top:9mm">⚠️ Safety tips</h2>
+  <ul style="margin-top:3mm">
+    <li><b>Sirf trusted repos install karo.</b> MCP servers aur plugins aapke computer pe code chalate hain.</li>
+    <li>Install se pehle <b>README padho</b>. Commands time ke saath change ho sakte hain.</li>
+    <li>Claude jab permission maange (file delete, command run), <b>padh ke approve karo</b>.</li>
+    <li>API keys kabhi chat ya public repo mein paste mat karo.</li>
+    <li>Naye tools pehle ek <b>test project</b> pe try karo, phir real project pe.</li>
+  </ul>
+
+  <div style="margin-top:10mm;background:#0E0E0E;border-radius:6mm;padding:9mm 9mm;color:#fff;position:relative;overflow:hidden">
+    <div style="position:absolute;right:-20mm;top:-20mm;width:80mm;height:80mm;border-radius:50%;background:radial-gradient(circle,#FF7A26 0%,rgba(255,107,26,0) 70%);opacity:.7"></div>
+    <img src="img/char_point.png" style="position:absolute;right:4mm;bottom:0;height:56mm">
+    <div class="cav" style="font-size:22pt;color:#FFD978">Aise aur tools chahiye?</div>
+    <div class="anton" style="font-size:36pt;margin-top:2mm">FOLLOW <span class="or">GROWTHX TECH</span></div>
+    <p style="color:#d6ccc3;margin-top:3mm;max-width:115mm">Har din naye AI tools, Claude tricks aur GitHub repos, simple Hinglish mein. Guide useful laga? Dosto ke saath share karo 🙌</p>
+    <img src="img/logo_wide.png" style="height:13mm;border-radius:2.5mm;margin-top:5mm">
+  </div>
+  <div class="foot"><img src="img/logo_wide.png"><span>Claude + 10 GitHub Repos</span><span id="lastnum"></span></div>
+</section>
+
+<script>
+const I={code:'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',reverse:'<path d="M4 8h14l-3.5-3.5"/><path d="M20 16H6l3.5 3.5"/>',pen:'<path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><circle cx="11" cy="11" r="2"/>',user:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',sparkle:'<path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9z"/><path d="M19 2v4M17 4h4"/>',layout:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 15h3v3"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',diagram:'<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/>'};
+const sv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const R=[
+{n:'REA',tag:'Kisi bhi cheez ko reverse engineer karo',col:'#E8641C',ic:'reverse',path:'morluto/rea',short:'Agents se reverse engineering',
+ what:'REA ka matlab hai "Reverse Engineer Anything". Ye ek agent skill + MCP server hai jisse Claude kisi app, website, API ya file ko evidence ke saath analyse karke samajhta hai ki wo andar se kaise kaam karti hai, aur clean notes / reconstructed code deta hai.',
+ when:['Kisi feature ka logic samajhna ho','Purana code jiska documentation nahi hai','Apne hi product ka audit karna ho'],
+ code:'<span class="c"># Terminal mein (Node.js 22+)</span>\nnpx skills add morluto/rea --skill reverse-engineer-anything',
+ prompt:'Tip: sirf apne ya permission wale software pe use karo. Install sirf official repo (morluto/rea) se karo.'},
+{n:'Ponytail',tag:'Jaise tumhare paas ek senior developer baitha ho',col:'#2563EB',ic:'code',path:'DietrichGebert/ponytail',short:'"Lazy senior dev" mode, kam code',
+ what:'Claude Code plugin jo Claude ko ek experienced senior developer ki tarah sochna sikhata hai: kam code, simple solution, standard library pehle, aur bina zaroorat ke abstractions nahi. Over-engineering pakadne ke liye review/audit commands bhi milte hain.',
+ when:['Claude zaroorat se zyada code likh raha ho','Code review / refactor karwana ho','Token aur maintenance kharcha kam karna ho'],
+ code:'<span class="c"># Claude Code ke andar</span>\n/plugin marketplace add DietrichGebert/ponytail\n/plugin install ponytail@ponytail',
+ prompt:'"Is feature ko sabse simple tareeke se banao. Koi extra library ya abstraction mat jodna."'},
+{n:'Hallmark',tag:'Boring AI designs ko human touch do',col:'#DB2777',ic:'pen',path:'Nutlope/hallmark',short:'Anti-"AI slop" design skill',
+ what:'Design skill jo Claude ko generic, ek-jaisi dikhne wali AI websites banane se rokta hai. Ye themes aur design rules use karta hai, aur browser mein result ko "AI-jaisa dikhne wale" patterns ke against check karta hai.',
+ when:['Landing page ya website banwani ho','AI-generated UI boring lag raha ho','Existing page ka redesign chahiye'],
+ code:'<span class="c"># Terminal mein</span>\nnpx skills add nutlope/hallmark -g\n<span class="c"># ya Claude Code mein: /plugin marketplace add nutlope/hallmark</span>',
+ prompt:'"/hallmark audit ./src/pages/index.html" (sirf problems batayega)'},
+{n:'Humanizer',tag:'AI content ko human jaisa banao',col:'#EA580C',ic:'user',path:'blader/humanizer',short:'AI writing ke "tells" hatao',
+ what:'Claude Code skill jo text mein se AI writing ke common patterns pakad ke hata deta hai (Wikipedia ke "Signs of AI writing" guide pe based). Result: content zyada natural, insaan jaisa padhne mein lagta hai.',
+ when:['Blog, caption, email ya script likhni ho','AI wala text robotic lag raha ho','Brand voice natural rakhna ho'],
+ code:'<span class="c"># Terminal mein</span>\nmkdir -p ~/.claude/skills\ngit clone https://github.com/blader/humanizer.git ~/.claude/skills/humanizer',
+ prompt:'"/humanizer is caption ko natural Hinglish tone mein rewrite karo."'},
+{n:'Onyx',tag:'Apne documents se juda apna AI chat',col:'#1F2937',ic:'chat',path:'onyx-dot-app/onyx',short:'Self-hosted AI chat on your docs',
+ what:'Open-source AI platform (pehle naam Danswer tha). Apne Google Drive, Slack, Notion jaise 40+ sources connect karo aur unke upar apna khud ka AI chat chalao. Apni pasand ka LLM use kar sakte ho aur Docker se khud host kar sakte ho.',
+ when:['Team ke docs pe ChatGPT-jaisa search chahiye','Company data bahar nahi bhejna','Customer support / internal knowledge base'],
+ code:'<span class="c"># Docker chahiye</span>\ngit clone https://github.com/onyx-dot-app/onyx.git\n<span class="c"># phir README ka Docker quickstart follow karo</span>',
+ prompt:'Tip: pehle ek-do sources connect karke test karo, phir poori team ko access do.'},
+{n:'Impeccable',tag:'Ek command se apna interface polish karo',col:'#7C3AED',ic:'sparkle',path:'pbakaus/impeccable',short:'UI audit, polish, critique commands',
+ what:'AI coding agents ke liye design skill. /impeccable ke andar audit, polish, critique, distill jaise commands hain jo aapke UI ki problems dhundh ke usse clean aur professional bana dete hain.',
+ when:['App ka UI "almost ready" hai par polished nahi','Launch se pehle design review','Bina designer ke design improve karna ho'],
+ code:'<span class="c"># Claude Code ke andar</span>\n/plugin marketplace add pbakaus/impeccable\n<span class="c"># phir /plugin mein se Impeccable install karo</span>',
+ prompt:'"/impeccable polish" (current page ki final cleanup)'},
+{n:'UI UX Pro Max',tag:'Clean aur consistent UI designs',col:'#0EA5E9',ic:'layout',path:'nextlevelbuilder/ui-ux-pro-max-skill',short:'Styles, palettes, fonts ka design brain',
+ what:'Design-intelligence skill jisme UI styles, color palettes, font pairings aur UX guidelines ka bada catalog hai. Claude jab bhi UI banata hai, ye usse sahi style aur consistent design choose karne mein madad karta hai.',
+ when:['Naya app / dashboard design karna ho','Colors aur fonts decide nahi ho rahe','Saare pages ek jaise consistent chahiye'],
+ code:'<span class="c"># Claude Code ke andar</span>\n/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill\n/plugin install ui-ux-pro-max@ui-ux-pro-max-skill',
+ prompt:'"Fitness app ka modern dashboard banao, /ui-ux-pro-max se style aur palette choose karo."'},
+{n:'Last 30 Days',tag:'Recent discussions se latest trends pakdo',col:'#E8341C',ic:'cal',path:'mvanhorn/last30days-skill',short:'Pichhle 30 din ke trends ki research',
+ what:'Research skill jo Reddit, X, Hacker News, YouTube aur web pe pichhle 30 din ki discussions scan karke ek summary deta hai: log kya bol rahe hain, kya trend kar raha hai. Content creators ke liye goldmine.',
+ when:['Next reel / video ka topic dhundhna ho','Kisi product pe logon ki raay janni ho','Competitor ya market research'],
+ code:'<span class="c"># Terminal mein</span>\nnpx skills add mvanhorn/last30days-skill\n<span class="c"># kuch sources ke liye API keys chahiye, README dekho</span>',
+ prompt:'"/last30days Claude Code: log kin features ki sabse zyada baat kar rahe hain?"'},
+{n:'Scrapling',tag:'Website se research data nikalo',col:'#16A34A',ic:'globe',path:'D4Vinci/Scrapling',short:'Smart web scraping (Python + MCP)',
+ what:'Python web scraping framework: fast requests, stealth browser, smart parsing aur crawling ek saath. Website ka design badal jaaye to bhi elements dhundh leta hai. Iska MCP server Claude ko seedha scraping ki power deta hai.',
+ when:['Competitor prices / products track karne ho','Research ke liye data collect karna ho','Lead list ya directory banani ho'],
+ code:'<span class="c"># Terminal mein (Python 3)</span>\npip install scrapling\npip install "scrapling[ai]"   <span class="c"># MCP server ke liye</span>',
+ prompt:'Tip: website ke terms of service aur robots.txt ka dhyan rakho, personal data scrape mat karo.'},
+{n:'Diagram Design',tag:'Technical diagrams banao',col:'#C026D3',ic:'diagram',path:'cathrynlavery/diagram-design',short:'Editorial-quality diagrams (HTML + SVG)',
+ what:'Claude Code skill jo architecture, flowchart, sequence, ER, timeline jaise diagrams ko sundar, editorial style mein self-contained HTML + SVG files ke roop mein banata hai. Purane Mermaid ya draw.io diagrams ko bhi redraw kar sakta hai.',
+ when:['Project ka architecture samjhana ho','Presentation / blog ke liye diagram','Client ko flow explain karna ho'],
+ code:'<span class="c"># Claude Code ke andar</span>\n/plugin marketplace add cathrynlavery/diagram-design\n<span class="c"># ya terminal: npx skills add cathrynlavery/diagram-design</span>',
+ prompt:'"/diagram-design mere app ka login flow sequence diagram mein banao."'}
+];
+// cover icons
+document.getElementById('coverIcons').innerHTML=R.map(r=>`<span class="mi" style="width:10mm;height:10mm;border-radius:3mm;background:${r.col}">${sv(r.ic)}</span>`).join('');
+// index
+document.getElementById('idx').insertAdjacentHTML('beforeend',R.map((r,i)=>`<tr><td style="font-weight:800;color:#E8341C">${String(i+1).padStart(2,'0')}</td><td><span class="mi" style="background:${r.col}">${sv(r.ic)}</span></td><td style="font-weight:800">${r.n}</td><td>${r.short}</td><td style="font-size:8.4pt;color:#2F6BFF;font-weight:600">${r.path}</td></tr>`).join(''));
+// repo pages: 2 per page
+let html='',pg=3;
+for(let i=0;i<R.length;i+=2){
+  html+=`<section class="page"><div class="kicker" style="font-size:15pt;margin:-4mm 0 2mm">Repo ${i+1} &amp; ${i+2}</div>`;
+  for(const j of [i,i+1]){const r=R[j];
+    html+=`<div class="repo">
+      <div class="rhead"><div class="ricon" style="background:${r.col}">${sv(r.ic)}</div>
+        <div><div class="rnum">#${String(j+1).padStart(2,'0')}</div><div class="rname" style="color:${r.col}">${r.n}</div><div class="rtag">${r.tag}</div></div>
+        <a class="rlink" href="https://github.com/${r.path}">github.com/<br>${r.path} ↗</a></div>
+      <div class="lbl">Kya karta hai</div><p>${r.what}</p>
+      <div class="lbl">Kab use karein</div><ul>${r.when.map(w=>`<li>${w}</li>`).join('')}</ul>
+      <div class="lbl">Install</div><div class="code">${r.code}</div>
+      <div class="lbl">${r.prompt.startsWith('Tip')?'Pro tip':'Try this prompt'}</div><div class="prompt">${r.prompt}</div>
+    </div>`;}
+  html+=`<div class="foot"><img src="img/logo_wide.png"><span>Claude + 10 GitHub Repos</span><span>${pg++}</span></div></section>`;
+}
+document.getElementById('repoPages').outerHTML=html;
+document.getElementById('lastnum').textContent=pg;
+// combo
+const C=[[1,'Kam code, zyada quality'],[3,'Content hamesha natural'],[6,'Design turant better'],[7,'Content ideas kabhi khatam nahi']];
+document.getElementById('combo').innerHTML=C.map(([i,t],k)=>{const r=R[i];return `<div class="repo" style="margin:0;padding:5mm;display:flex;gap:4mm;align-items:center"><div class="ricon" style="width:13mm;height:13mm;background:${r.col}">${sv(r.ic)}</div><div><div style="font-weight:800;font-size:12pt">${k+1}. ${r.n}</div><div style="font-size:9.5pt;color:#6f6a66">${t}</div></div></div>`}).join('');
+</script>
+</body></html>
