@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:07,240
+Bhai, agar tum Claude use kar rahe ho aur ye 10 GitHub repos nahi jaante, toh tum Claude ka aadha power hi use kar rahe ho.
+
+2
+00:00:07,840 --> 00:00:13,140
+Number one, REA. Agents ki madad se kisi bhi cheez ko reverse engineer karo.
+
+3
+00:00:13,500 --> 00:00:17,840
+Number two, Ponytail. Jaise tumhare paas ek senior developer baitha ho.
+
+4
+00:00:18,060 --> 00:00:24,100
+Number three, Hallmark. Boring AI jaise designs ko human touch wale creative designs mein badlo.
+
+5
+00:00:24,480 --> 00:00:28,520
+Number four, Humanizer. AI content ko human jaisa banao.
+
+6
+00:00:28,520 --> 00:00:34,040
+Number five, Onyx. Apne documents se juda hua apna khud ka AI chat system.
+
+7
+00:00:34,480 --> 00:00:38,780
+Number six, Impeccable. Ek command se apna interface polish karo.
+
+8
+00:00:39,120 --> 00:00:44,100
+Number seven, UI UX Pro Max. Clean aur consistent UI designs.
+
+9
+00:00:44,660 --> 00:00:49,480
+Number eight, Last 30 Days. Recent discussions se latest trends pakdo.
+
+10
+00:00:49,840 --> 00:00:53,600
+Number nine, Scrapling. Website se research data nikalo.
+
+11
+00:00:53,860 --> 00:00:58,160
+Aur number ten, Diagram Design. Interactive technical diagrams banao.
+
+12
+00:00:58,720 --> 00:01:02,220
+Matlab, Claude plus ye repos, ek poori team ka kaam.
+
+13
+00:01:02,480 --> 00:01:04,460
+Saare 10 repos ke direct links chahiye?
+
+14
+00:01:04,620 --> 00:01:06,180
+Toh comment karo, REPOS!
+
+15
+00:01:06,540 --> 00:01:07,960
+Main links DM mein bhej dunga.
