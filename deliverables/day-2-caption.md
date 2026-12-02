@@ -37,19 +37,19 @@ Claude + 20 Repos = POORI COMPANY! 🏢
 Day 1 mein 10 repos dekhe the, aaj 10 aur! Ye GitHub repos Claude ko pro developer, designer aur poori team bana dete hain.
 
 ⏱️ Chapters
-0:00 Intro: 50% se 100% power
-0:09 #1 Superpowers
+0:00 Intro: aadha charge se FULL power
+0:10 #1 Superpowers
 0:18 #2 Anthropic Skills
-0:28 #3 Context7
-0:37 #4 Playwright MCP
-0:46 #5 Serena
-0:55 #6 Task Master
-1:05 #7 Spec Kit
-1:13 #8 BMAD Method
-1:23 #9 ccusage
-1:31 #10 Claude Code Router
-1:38 Claude + 20 Repos = Poori Company
-1:45 Free PDF guide kaise milega
+0:25 #3 Context7
+0:32 #4 Playwright MCP
+0:38 #5 Serena
+0:43 #6 Task Master
+0:48 #7 Spec Kit
+0:53 #8 BMAD Method
+1:00 #9 ccusage
+1:06 #10 Claude Code Router
+1:11 Claude + 20 Repos = Poori Company
+1:17 Free PDF guide kaise milega
 
 🔗 All repos:
 1. Superpowers: https://github.com/obra/superpowers

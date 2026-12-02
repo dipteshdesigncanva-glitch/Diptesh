@@ -1,135 +1,123 @@
 1
-00:00:00,000 --> 00:00:04,340
-Bhai, kal ke 10 repos se tumhara Claude sirf 50% charge hua tha.
+00:00:00,000 --> 00:00:05,180
+Bhai, agar tumne kal ke 10 repos laga liye… toh Claude abhi sirf aadha charge hua hai!
 
 2
-00:00:04,670 --> 00:00:09,430
-Aaj ke ye 10 repos laga do, aur Claude ko milegi FULL 100% POWER!
+00:00:05,700 --> 00:00:09,600
+Aaj ke ye 10 GitHub repos laga do, aur Claude ko milegi FULL power!
 
 3
-00:00:10,080 --> 00:00:11,900
-Number one: Superpowers.
+00:00:10,120 --> 00:00:11,900
+Number one, Superpowers.
 
 4
-00:00:12,160 --> 00:00:15,920
-Ye Claude ko sikhata hai ki pehle brainstorm karo, phir plan banao, phir test ke saath code likho.
+00:00:12,220 --> 00:00:15,900
+Claude pehle sochega, phir plan karega, phir code likhega…
 
 5
-00:00:16,210 --> 00:00:17,850
-Pro developer wala dimaag!
+00:00:16,080 --> 00:00:17,780
+bilkul senior developer jaisa.
 
 6
-00:00:18,160 --> 00:00:22,300
-Number two: Anthropic Skills, ekdum official.
+00:00:18,160 --> 00:00:20,300
+Number two, Anthropic Skills.
 
 7
-00:00:22,360 --> 00:00:28,500
-Ab Claude khud Word doc, Excel sheet, PPT aur PDF banata hai.
+00:00:20,680 --> 00:00:25,020
+Word, Excel, PPT, PDF… sab ek prompt mein ready.
 
 8
-00:00:28,940 --> 00:00:30,980
-Number three: Context7.
+00:00:25,380 --> 00:00:27,440
+Number three, Context7.
 
 9
-00:00:31,260 --> 00:00:34,200
-Ye Claude ko har library ke latest docs deta hai,
+00:00:27,960 --> 00:00:29,700
+Latest docs seedha Claude ke dimaag mein.
 
 10
-00:00:34,410 --> 00:00:37,170
-toh purana, outdated code likhna band!
+00:00:29,900 --> 00:00:31,600
+Outdated code? Khatam!
 
 11
-00:00:37,540 --> 00:00:39,800
-Number four: Playwright MCP.
+00:00:32,000 --> 00:00:34,400
+Number four, Playwright MCP.
 
 12
-00:00:40,130 --> 00:00:41,930
-Ab Claude khud browser chalata hai.
+00:00:34,740 --> 00:00:38,020
+Claude khud browser kholega, click karega, form bharega.
 
 13
-00:00:42,190 --> 00:00:46,240
-Website kholna, click karna, form bharna, sab automatic!
+00:00:38,460 --> 00:00:40,040
+Number five, Serena.
 
 14
-00:00:46,510 --> 00:00:48,200
-Number five: Serena.
+00:00:40,500 --> 00:00:43,200
+Hazaaron files wala project bhi ek second mein samjho.
 
 15
-00:00:48,660 --> 00:00:52,230
-Bade codebase mein ye Claude ko IDE jaisi aankhen deta hai,
+00:00:43,580 --> 00:00:45,360
+Number six, Task Master.
 
 16
-00:00:52,510 --> 00:00:55,400
-toh sahi file aur sahi function turant milta hai.
+00:00:45,800 --> 00:00:48,040
+Bas ek idea do… poori task list ready.
 
 17
-00:00:55,780 --> 00:00:57,710
-Number six: Task Master.
+00:00:48,500 --> 00:00:50,140
+Number seven, Spec Kit.
 
 18
-00:00:57,990 --> 00:01:02,390
-Apna idea do, aur ye usko step-by-step tasks mein tod deta hai.
+00:00:50,520 --> 00:00:52,980
+Pehle likho kya chahiye, Claude wahi banayega.
 
 19
-00:01:02,660 --> 00:01:04,720
-Claude ka personal project manager!
+00:00:53,380 --> 00:00:55,400
+Number eight, BMAD Method.
 
 20
-00:01:05,060 --> 00:01:08,690
-Number seven: Spec Kit, GitHub ka khud ka tool.
+00:00:55,460 --> 00:01:00,320
+PM, architect, developer, QA… poori AI team ek saath.
 
 21
-00:01:08,930 --> 00:01:12,990
-Pehle spec likho, phir Claude usi se clean software banata hai.
+00:01:00,560 --> 00:01:02,420
+Number nine, ccusage.
 
 22
-00:01:13,370 --> 00:01:15,750
-Number eight: BMAD Method.
+00:01:02,800 --> 00:01:05,780
+Kitne tokens gaye, kitna paisa laga… sab dikhega.
 
 23
-00:01:15,990 --> 00:01:17,860
-Isme poori agile team hai:
+00:01:06,220 --> 00:01:08,320
+Aur number ten, Claude Code Router.
 
 24
-00:01:18,150 --> 00:01:23,050
-product manager, architect, developer aur QA, sab AI agents!
+00:01:08,680 --> 00:01:11,080
+Claude Code ko kisi bhi AI model se chalao.
 
 25
-00:01:23,320 --> 00:01:25,350
-Number nine: ccusage.
+00:01:11,580 --> 00:01:13,820
+Matlab, kal ke 10 plus aaj ke 10…
 
 26
-00:01:25,590 --> 00:01:27,740
-Claude Code pe kitne tokens aur kitna paisa gaya,
+00:01:14,180 --> 00:01:17,200
+Claude plus 20 repos… yaani poori company!
 
 27
-00:01:27,900 --> 00:01:31,000
-sab daily report mein dikhata hai.
-
-28
-00:01:31,320 --> 00:01:33,890
-Aur number ten: Claude Code Router.
-
-29
-00:01:34,190 --> 00:01:38,150
-Setup wahi rehta hai, bas peeche ka model apni marzi se badlo!
-
-30
-00:01:38,490 --> 00:01:41,100
-Matlab, kal ke 10 aur aaj ke 10,
-
-31
-00:01:41,360 --> 00:01:45,230
-Claude plus 20 repos barabar POORI COMPANY!
-
-32
-00:01:45,520 --> 00:01:47,790
+00:01:17,600 --> 00:01:19,700
 Saare 10 repos ke direct links chahiye?
 
-33
-00:01:48,030 --> 00:01:50,590
-Comment karo DAY2, main DM kar dunga.
+28
+00:01:19,940 --> 00:01:21,320
+Toh comment karo DAY2.
 
-34
-00:01:50,800 --> 00:01:54,130
-Aur Day 3 miss mat karna. Follow karo!
+29
+00:01:21,600 --> 00:01:23,680
+Main free PDF guide DM mein bhej dunga.
+
+30
+00:01:23,900 --> 00:01:25,380
+Aur Day 3 miss mat karna…
+
+31
+00:01:25,660 --> 00:01:26,400
+follow karo!

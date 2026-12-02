@@ -1,75 +1,72 @@
-# Day 2 Reel — Transcript (GrowthX Tech)
+# Day 2 Reel — Transcript (GrowthX Tech · voice: Bunty)
 
 
 **Hook**
 
-`0:00` Bhai, kal ke 10 repos se tumhara Claude sirf 50% charge hua tha.  
-`0:04` Aaj ke ye 10 repos laga do, aur Claude ko milegi FULL 100% POWER!  
+`0:00` Bhai, agar tumne kal ke 10 repos laga liye… toh Claude abhi sirf aadha charge hua hai!  
+`0:05` Aaj ke ye 10 GitHub repos laga do, aur Claude ko milegi FULL power!  
 
 **#01 Superpowers**
 
-`0:10` Number one: Superpowers.  
-`0:12` Ye Claude ko sikhata hai ki pehle brainstorm karo, phir plan banao, phir test ke saath code likho.  
-`0:16` Pro developer wala dimaag!  
+`0:10` Number one, Superpowers.  
+`0:12` Claude pehle sochega, phir plan karega, phir code likhega…  
+`0:16` bilkul senior developer jaisa.  
 
 **#02 Anthropic Skills**
 
-`0:18` Number two: Anthropic Skills, ekdum official.  
-`0:22` Ab Claude khud Word doc, Excel sheet, PPT aur PDF banata hai.  
+`0:18` Number two, Anthropic Skills.  
+`0:20` Word, Excel, PPT, PDF… sab ek prompt mein ready.  
 
 **#03 Context7**
 
-`0:28` Number three: Context7.  
-`0:31` Ye Claude ko har library ke latest docs deta hai,  
-`0:34` toh purana, outdated code likhna band!  
+`0:25` Number three, Context7.  
+`0:27` Latest docs seedha Claude ke dimaag mein.  
+`0:29` Outdated code? Khatam!  
 
 **#04 Playwright MCP**
 
-`0:37` Number four: Playwright MCP.  
-`0:40` Ab Claude khud browser chalata hai.  
-`0:42` Website kholna, click karna, form bharna, sab automatic!  
+`0:32` Number four, Playwright MCP.  
+`0:34` Claude khud browser kholega, click karega, form bharega.  
 
 **#05 Serena**
 
-`0:46` Number five: Serena.  
-`0:48` Bade codebase mein ye Claude ko IDE jaisi aankhen deta hai,  
-`0:52` toh sahi file aur sahi function turant milta hai.  
+`0:38` Number five, Serena.  
+`0:40` Hazaaron files wala project bhi ek second mein samjho.  
 
 **#06 Task Master**
 
-`0:55` Number six: Task Master.  
-`0:57` Apna idea do, aur ye usko step-by-step tasks mein tod deta hai.  
-`1:02` Claude ka personal project manager!  
+`0:43` Number six, Task Master.  
+`0:45` Bas ek idea do… poori task list ready.  
 
 **#07 Spec Kit**
 
-`1:05` Number seven: Spec Kit, GitHub ka khud ka tool.  
-`1:08` Pehle spec likho, phir Claude usi se clean software banata hai.  
+`0:48` Number seven, Spec Kit.  
+`0:50` Pehle likho kya chahiye, Claude wahi banayega.  
 
 **#08 BMAD Method**
 
-`1:13` Number eight: BMAD Method.  
-`1:15` Isme poori agile team hai:  
-`1:18` product manager, architect, developer aur QA, sab AI agents!  
+`0:53` Number eight, BMAD Method.  
+`0:55` PM, architect, developer, QA… poori AI team ek saath.  
 
 **#09 ccusage**
 
-`1:23` Number nine: ccusage.  
-`1:25` Claude Code pe kitne tokens aur kitna paisa gaya,  
-`1:27` sab daily report mein dikhata hai.  
+`1:00` Number nine, ccusage.  
+`1:02` Kitne tokens gaye, kitna paisa laga… sab dikhega.  
 
 **#10 Claude Code Router**
 
-`1:31` Aur number ten: Claude Code Router.  
-`1:34` Setup wahi rehta hai, bas peeche ka model apni marzi se badlo!  
+`1:06` Aur number ten, Claude Code Router.  
+`1:08` Claude Code ko kisi bhi AI model se chalao.  
 
 **Payoff**
 
-`1:38` Matlab, kal ke 10 aur aaj ke 10,  
-`1:41` Claude plus 20 repos barabar POORI COMPANY!  
+`1:11` Matlab, kal ke 10 plus aaj ke 10…  
+`1:14` Claude plus 20 repos… yaani poori company!  
 
 **Call to action**
 
-`1:45` Saare 10 repos ke direct links chahiye?  
-`1:48` Comment karo DAY2, main DM kar dunga.  
-`1:50` Aur Day 3 miss mat karna. Follow karo!  
+`1:17` Saare 10 repos ke direct links chahiye?  
+`1:19` Toh comment karo DAY2.  
+`1:21` Main free PDF guide DM mein bhej dunga.  
+`1:23` Aur Day 3 miss mat karna…  
+`1:25` follow karo!  
